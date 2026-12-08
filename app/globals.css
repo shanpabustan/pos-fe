@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+/* Dark mode is class-based: shared/lib/theme.ts toggles .dark on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Typography: --font-app comes from next/font in shared/fonts.ts (Inter by
+   default). "inline" makes Tailwind emit the var() itself rather than a
+   copy, since the variable is set on <html> at runtime. */
+@theme inline {
+  --font-sans: var(--font-app), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  /* Brand: white surfaces with a blue primary in OKLCH, the same value as
+     Tailwind's blue-500 (the "w-full bg-blue-500" button). Hover is blue-600.
+     Text and icons on white use brand-fg (blue-700) so they pass 4.5:1;
+     blue-500 itself is for fills, with white text. (Was the Bakawan green.)
+     Disabled states are not separate tokens: they are the default color at
+     50% opacity. */
+  --color-brand: oklch(62.3% 0.214 259.815);
+  --color-brand-hover: oklch(54.6% 0.245 262.881);
+  --color-brand-subtle: oklch(97% 0.014 254.604);
+  --color-danger: #dc2626;
+  --color-danger-hover: #ef4444;
+  --color-danger-subtle: #fef2f2;
+  --color-accent: #e8d941;
+  /* Blue text and icons on white (lighter in dark mode). */
+  --color-brand-fg: oklch(48.8% 0.243 264.376);
+
+  /* Surfaces: cards and panels sit on `surface`, pages on `canvas`. */
+  --color-surface: #ffffff;
+  --color-canvas: oklch(98.5% 0.002 247.839);
+
+  /* Form controls — sourced from the "Input" Figma. */
+  --color-input-border: #cbd5e1;
+  --color-input-border-danger: #fca5a5;
+  --color-field-muted: #64748b;
+  /* The spec draws the search input's focus border in blue, unlike the
+     green focus ring on every other control. Kept as drawn; confirm with UI/UX. */
+  --color-search-focus: oklch(54.6% 0.245 262.881);
+
+  /* Primary Colors (Green) */
+  --color-primary-50: oklch(97% 0.014 254.604);
+  --color-primary-100: oklch(93.2% 0.032 255.585);
+  --color-primary-200: oklch(88.2% 0.059 254.128);
+  --color-primary-300: oklch(80.9% 0.105 251.813);
+  --color-primary-400: oklch(70.7% 0.165 254.624);
+  --color-primary-500: oklch(62.3% 0.214 259.815);
+  --color-primary-600: oklch(54.6% 0.245 262.881);
+  --color-primary-700: oklch(48.8% 0.243 264.376);
+  --color-primary-800: oklch(42.4% 0.199 265.638);
+  --color-primary-900: oklch(37.9% 0.146 265.522);
+
+  /* Secondary Colors (Blue) */
+  --color-secondary-50: #eff6ff;
+  --color-secondary-100: #dbeafe;
+  --color-secondary-200: #bfdbfe;
+  --color-secondary-300: #93c5fd;
+  --color-secondary-400: #60a5fa;
+  --color-secondary-500: #3b82f6;
+  --color-secondary-600: #2563eb;
+  --color-secondary-700: #1d4ed8;
+  --color-secondary-800: #1e40af;
+  --color-secondary-900: #1e3a8a;
+
+  /* Error Colors (Red) */
+  --color-error-50: #fef2f2;
+  --color-error-100: #fee2e2;
+  --color-error-200: #fecaca;
+  --color-error-300: #fca5a5;
+  --color-error-400: #f87171;
+  --color-error-500: #ef4444;
+  --color-error-600: #dc2626;
+  --color-error-700: #b91c1c;
+  --color-error-800: #991b1b;
+  --color-error-900: #7f1d1d;
+
+  /* Warning Colors (Yellow) */
+  --color-warning-50: #fefce8;
+  --color-warning-100: #fef9c3;
+  --color-warning-200: #fef08a;
+  --color-warning-300: #fde047;
+  --color-warning-400: #facc15;
+  --color-warning-500: #eab308;
+  --color-warning-600: #ca8a04;
+  --color-warning-700: #a16207;
+  --color-warning-800: #854d0e;
+  --color-warning-900: #713f12;
+
+  /* Text Colors (Gray/Black scale) */
+  --color-text-50: #f9fafb;
+  --color-text-100: #f3f4f6;
+  --color-text-200: #e5e7eb;
+  --color-text-300: #d1d5db;
+  --color-text-400: #9ca3af;
+  --color-text-500: #6b7280;
+  --color-text-600: #4b5563;
+  --color-text-700: #374151;
+  --color-text-800: #1f2937;
+  --color-text-900: #111827;
+}
+
+/* ── Dark theme ───────────────────────────────────────────────────────────
+   Components use theme color variables, so dark mode redefines the
+   variables instead of adding dark: classes everywhere:
+   - Neutral scales (text, gray, slate, neutral) flip: 50 is now the darkest
+     tint and 900 the lightest text.
+   - Status hues: 50–200 tints become translucent over the dark surface;
+     600–800 (text, icons, bars) become lighter so they stay readable.
+   - brand keeps white button text readable; blue text uses brand-fg. */
+.dark {
+  color-scheme: dark;
+  --color-surface: #0f141a;
+  --color-canvas: #0a0e13;
+  --color-brand: oklch(62.3% 0.214 259.815);
+  --color-brand-hover: oklch(68% 0.19 258);
+  --color-brand-subtle: oklch(62.3% 0.214 259.815 / 0.16);
+  --color-brand-fg: oklch(80.9% 0.105 251.813);
+  --color-danger: #dc2626;
+  --color-danger-hover: #ef4444;
+  --color-danger-subtle: rgb(239 68 68 / 0.14);
+  --color-input-border: #3a424d;
+  --color-input-border-danger: rgb(239 68 68 / 0.55);
+  --color-field-muted: #8d95a1;
+  --color-search-focus: #6b9cf0;
+  --color-text-50: #161b22;
+  --color-text-100: #1f2630;
+  --color-text-200: #2a313b;
+  --color-text-300: #3a424d;
+  --color-text-400: #6b7480;
+  --color-text-500: #8d95a1;
+  --color-text-600: #a8afba;
+  --color-text-700: #c5cad2;
+  --color-text-800: #dfe2e7;
+  --color-text-900: #f1f3f5;
+  --color-gray-50: #161b22;
+  --color-gray-100: #1f2630;
+  --color-gray-200: #2a313b;
+  --color-gray-300: #3a424d;
+  --color-gray-400: #6b7480;
+  --color-gray-500: #8d95a1;
+  --color-gray-600: #a8afba;
+  --color-gray-700: #c5cad2;
+  --color-gray-800: #dfe2e7;
+  --color-gray-900: #f1f3f5;
+  --color-gray-950: #f8f9fa;
+  --color-slate-50: #161b22;
+  --color-slate-100: #1f2630;
+  --color-slate-200: #2a313b;
+  --color-slate-300: #3a424d;
+  --color-slate-400: #6b7480;
+  --color-slate-500: #8d95a1;
+  --color-slate-600: #a8afba;
+  --color-slate-700: #c5cad2;
+  --color-slate-800: #dfe2e7;
+  --color-slate-900: #f1f3f5;
+  --color-slate-950: #f8f9fa;
+  --color-neutral-50: #161b22;
+  --color-neutral-100: #1f2630;
+  --color-neutral-200: #2a313b;
+  --color-neutral-300: #3a424d;
+  --color-neutral-400: #6b7480;
+  --color-neutral-500: #8d95a1;
+  --color-neutral-600: #a8afba;
+  --color-neutral-700: #c5cad2;
+  --color-neutral-800: #dfe2e7;
+  --color-neutral-900: #f1f3f5;
+  --color-neutral-950: #f8f9fa;
+  --color-green-50: rgb(34 197 94 / 0.12);
+  --color-green-100: rgb(34 197 94 / 0.18);
+  --color-green-200: rgb(34 197 94 / 0.32);
+  --color-green-600: #4ade80;
+  --color-green-700: #86efac;
+  --color-green-800: #bbf7d0;
+  --color-red-50: rgb(239 68 68 / 0.12);
+  --color-red-100: rgb(239 68 68 / 0.18);
+  --color-red-200: rgb(239 68 68 / 0.32);
+  --color-red-600: #f87171;
+  --color-red-700: #fca5a5;
+  --color-red-800: #fecaca;
+  --color-amber-50: rgb(245 158 11 / 0.12);
+  --color-amber-100: rgb(245 158 11 / 0.18);
+  --color-amber-200: rgb(245 158 11 / 0.32);
+  --color-amber-600: #fbbf24;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-blue-50: rgb(59 130 246 / 0.12);
+  --color-blue-100: rgb(59 130 246 / 0.18);
+  --color-blue-200: rgb(59 130 246 / 0.32);
+  --color-blue-600: #60a5fa;
+  --color-blue-700: #93c5fd;
+  --color-blue-800: #bfdbfe;
+  --color-orange-50: rgb(249 115 22 / 0.12);
+  --color-orange-100: rgb(249 115 22 / 0.18);
+  --color-orange-200: rgb(249 115 22 / 0.32);
+  --color-orange-600: #fb923c;
+  --color-orange-700: #fdba74;
+  --color-orange-800: #fed7aa;
+}
+
+/* The Bakawan logo is dark artwork: give it a white tile on dark surfaces.
+   (aria-hidden excludes the decorative watermark on the profile banner.) */
+.dark img[src*="Bakawan_Logo"]:not([aria-hidden]) {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  padding: 2px;
+}
+
+/* Focus-ring gaps (ring-offset) match the surface instead of white. */
+.dark * {
+  --tw-ring-offset-color: var(--color-surface);
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-text-900);
+}
+
+/* Stop the "rubber-band" bounce at the top and bottom of the page (macOS
+   Chrome/Safari, iOS). It's the browser's default overscroll effect, not a
+   layout bug. Vertical only: horizontal overscroll stays on so the
+   two-finger swipe for back/forward keeps working. Side effect: disables
+   pull-to-refresh on mobile Chrome. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+/* RichTextEditor (shared/ui/RichTextEditor.tsx) content. Tailwind's preflight
+   resets lists, so restore bullets and numbers, and show the placeholder. */
+.rte-content ul { list-style: disc; padding-left: 1.5rem; }
+.rte-content ol { list-style: decimal; padding-left: 1.5rem; }
+.rte-content li > p { margin: 0; }
+.rte-content p + p,
+.rte-content p + ul,
+.rte-content p + ol,
+.rte-content ul + p,
+.rte-content ol + p { margin-top: 0.5rem; }
+.rte-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--color-text-400);
+}
+
+/* Lock page scroll while a modal <dialog> (shared/ui/Dialog.tsx) is open. */
+html:has(dialog[open]:modal) {
+  overflow: hidden;
+}
+
+/* Toast countdown bar (shared/ui/ToastContainer.tsx). Its animationend
+   dismisses the toast, so pausing the bar on hover pauses the timer too. */
+@keyframes toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ── POS receipt printing ─────────────────────────────────────────────────
+   The receipt block is hidden on screen. When printing, everything else is
+   hidden and the receipt is laid out at 80 mm (thermal paper width). */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #receipt-print,
+  #receipt-print * {
+    visibility: visible;
+  }
+  #receipt-print {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    padding: 4mm;
+  }
+}
+
+/* ── Platform Console ─────────────────────────────────────────────────────
+   Same design system, different accent (indigo instead of blue) and a dark
+   sidebar, so an operator always knows they are acting platform-wide and not
+   inside one tenant. Only the brand tokens change. */
+.console-theme {
+  --color-brand: oklch(51.1% 0.262 276.966);
+  --color-brand-hover: oklch(45.7% 0.24 277.023);
+  --color-brand-subtle: oklch(96.2% 0.018 272.314);
+  --color-brand-fg: oklch(45.7% 0.24 277.023);
+  --color-search-focus: oklch(51.1% 0.262 276.966);
+}
+.dark .console-theme {
+  --color-brand-subtle: oklch(51.1% 0.262 276.966 / 0.18);
+  --color-brand-fg: oklch(78.5% 0.115 274.713);
+}
+
+/* Honour "reduce motion" everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Money, quantities and table figures line up in columns. */
+td,
+th,
+input[inputmode="decimal"],
+input[inputmode="numeric"],
+output {
+  font-variant-numeric: tabular-nums;
+}
